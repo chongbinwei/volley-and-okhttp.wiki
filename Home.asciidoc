@@ -1,0 +1,22 @@
+Welcome to the volley-and-okhttp wiki!
+
+在框架源码中，添加OkHttp作为传输层
+
+思路：采用OkHttp作为传输层，替代原生的HttpUrlConnection。
+
+实现方式：继承HurlStack 类，复写createConnection(URL url)返回OkHttpClient中的HttpURLConnection
+
+然后将OkHttpClientStatck添加到Volley中，作为默认的传输层： 
+
+public static RequestQueue newRequestQueue(Context context) {
+        //修改源码：这里采用OkHttp作为传输层
+        return newRequestQueue(context, new OkHttpClientStatck());
+    }
+
+1. Volley框架的设计是相当不错的，具备1个缓存线程，4个网络线程，可以避免相同的Url的请求并发访问服务器 
+2. Volley框架带有图片处理ImageLoader,防止在ImageView在listview,gridview,recycleview中错乱。 
+3. Volley也带有磁盘缓存，可以自行配置内存缓存。 
+4. OkHttp也是带有磁盘缓存（需配置），异步或者同步执行，请求重试,拦截器等等。
+
+这篇 Volley+OkHttp+Gson结合使用，较为适合普通项目中需求。例如加上断点续传，下载大数据的文件（volley不具备的优势），还可以继续深入的修改结合使用。慢慢长征路，还需继续走下去。
+--------------------- 
